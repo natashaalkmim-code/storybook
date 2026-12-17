@@ -1,157 +1,36 @@
-.storybook-scene {
-  position: relative;
-  width: 100%;
-  height: 100dvh;
-  min-height: 100%;
-  overflow: hidden;
-  isolation: isolate;
-  background: #1d1920;
-}
-
-.storybook-scene__background {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 0%;
-  user-select: none;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.stack-stage {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  opacity: 1;
-}
-
-.stack-stage.is-ready { opacity: 1; }
-
-.stack3d {
-  position: absolute;
-  inset: 0;
-  transform-style: flat;
-  transform-origin: 50% 52%;
-  will-change: transform;
-}
-
-.stack-pair { display: contents; }
-
-.divider-plane,
-.sheet-plane {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform-style: flat;
-  transform-origin: 50% 50%;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-
-.divider-plane {
-  pointer-events: none;
-}
-
-.divider-plane__image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 0;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* Only the actual tab zone receives pointer events. The transparent rectangle
-   around each giant PNG cannot block the folders behind it. */
-.divider-plane__hit {
-  position: absolute;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-  pointer-events: auto;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-.divider-plane__hit:disabled { cursor: default; }
-
-.sheet-plane {
-  overflow: visible;
-  pointer-events: none;
-}
-
-.sheet-plane__asset,
-.sheet-plane__panel,
-.sheet-plane__hit,
-.sheet-plane__content {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.sheet-plane__asset {
-  object-fit: contain;
-  user-select: none;
-  pointer-events: none;
-}
-
-.sheet-plane__panel {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* In the closed composition the visible loose paper is navigation too.
-   This transparent button follows the same rotation as the paper artwork. */
-.sheet-plane__hit {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-  pointer-events: auto;
-  transform-origin: 50% 50%;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-.sheet-plane__hit:disabled {
-  pointer-events: none;
-  cursor: default;
-}
-
-.sheet-plane__content {
-  opacity: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  padding: max(28px, env(safe-area-inset-top)) max(26px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(26px, env(safe-area-inset-left));
-  pointer-events: none;
-  color: var(--ink);
-  background: transparent;
-}
-
-/* About's sheetTone stays "dark" as an identifier, but the asset itself
-   is white now, so its content uses the normal (dark) ink — no override
-   needed here anymore. */
-
-.sheet-plane.is-active { pointer-events: auto; }
-
+.storybook-scene { position: relative; min-height: 100dvh; height: 100dvh; overflow: hidden; background: #211b23; isolation: isolate; }
+.storybook-scene__background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; pointer-events: none; }
+.storybook-intro { position: absolute; top: 27%; width: 100%; padding: 0 22px; text-align: center; color: #efedf0; transition: opacity .45s, transform .6s; }
+.storybook-intro h1 { font-family: Georgia, serif; font-size: clamp(28px, 5vw, 58px); font-weight: 400; line-height: 1.2; text-transform: uppercase; letter-spacing: -.055em; }
+.storybook-intro p { margin-top: 36px; font-family: Arial, sans-serif; font-size: clamp(12px, 2vw, 16px); line-height: 1.35; color: #a99ab9; }
+.storybook-folder-stack { position: absolute; inset: 0; pointer-events: none; perspective: 1200px; }
+.storybook-folder { --tone: #9d78e6; --tab-left: 5%; position: absolute; left: 0; width: 100%; height: 42%; top: calc(72% + var(--folder-index) * 5.1%); background: var(--tone); border-radius: 0 0 4px 4px; box-shadow: 0 -3px 8px #100c1366, inset 0 2px #ffffff20; transition: top .8s cubic-bezier(.22,1,.36,1), left .8s cubic-bezier(.22,1,.36,1), width .8s cubic-bezier(.22,1,.36,1), height .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1), border-radius .8s; pointer-events: auto; z-index: calc(5 + var(--folder-index)); }
+.storybook-folder--contact { --tone: #241e28; --tab-left: 48%; }
+.storybook-folder--about { --tone: #633445; --tab-left: 16%; }
+.storybook-folder--services { --tone: #b1add0; --tab-left: 49%; }
+.storybook-folder--process { --tone: #211b24; --tab-left: 25%; }
+.storybook-folder__tab { position: absolute; top: -27px; left: var(--tab-left); width: 36%; max-width: 225px; height: 37px; border: 0; border-radius: 25px 32px 0 0; background: var(--tone); color: #27202a; cursor: pointer; font: bold clamp(16px,2vw,22px) Arial,sans-serif; z-index: 3; }
+.storybook-folder--contact .storybook-folder__tab, .storybook-folder--about .storybook-folder__tab, .storybook-folder--process .storybook-folder__tab { color: #d4c6e7; }
+.storybook-folder__face { position: absolute; inset: 0; background: var(--tone); pointer-events: none; }
+.storybook-files--active .storybook-intro { opacity: 0; transform: translateY(-40px); pointer-events: none; }
+.storybook-files--active .storybook-folder:not(.is-selected) { top: calc(91% + var(--folder-index) * 1.8%); }
+.storybook-files--active .storybook-folder:not(.is-selected) .storybook-folder__tab { left: auto; right: calc(2% + var(--folder-index) * 4%); width: 21%; max-width: 115px; transition: right .8s, width .8s; }
+.storybook-files--active .storybook-folder.is-selected { z-index: 15; top: 18%; left: 5%; width: 90%; height: 75%; border-radius: 8px; transform-origin: center bottom; transform: rotate(-4deg) rotateY(-14deg); }
+.storybook-files--open .storybook-folder.is-selected { transform: rotate(0) rotateY(0); }
+.storybook-folder.is-selected .storybook-folder__face { top: 0; height: 100%; border-radius: 8px; box-shadow: 14px 12px 35px #08060a80; }
+.storybook-folder__page { position: absolute; inset: 0; overflow: auto; padding: 48px clamp(24px, 6vw, 90px) 90px; background: #eeeaf1; color: #29232d; border-radius: 7px; opacity: 0; transform: rotateY(25deg) scaleX(.8); transform-origin: left center; transition: opacity .5s .35s, transform .8s .1s; }
+.storybook-files--open .storybook-folder__page { opacity: 1; transform: rotateY(0) scaleX(1); }
+.storybook-folder__close { position: sticky; float: right; top: 0; z-index: 2; width: 38px; height: 38px; border: 1px solid currentColor; border-radius: 50%; background: #eeeaf1; font-size: 28px; cursor: pointer; }
 @media (max-width: 639px) {
-  .storybook-scene__background {
-    object-fit: cover;
-    object-position: 50% 0%;
-  }
-
-  .sheet-plane__content {
-    padding-top: max(22px, env(safe-area-inset-top));
-  }
+  .storybook-intro { top: 27%; }
+  .storybook-intro h1 { font-size: clamp(25px, 7vw, 35px); }
+  .storybook-folder { top: calc(76% + var(--folder-index) * 4.4%); }
+  .storybook-folder__tab { top: -26px; height: 34px; }
+  .storybook-files--active .storybook-folder.is-selected { top: 16%; left: 3%; width: 94%; height: 76%; }
+  .storybook-files--active .storybook-folder:not(.is-selected) { top: calc(92% + var(--folder-index) * 1.4%); }
+  .storybook-folder__page { padding: 48px 20px 80px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .stack-stage { opacity: 1; }
-}
+@media (prefers-reduced-motion: reduce) { .storybook-folder, .storybook-folder__page, .storybook-intro { transition-duration: .01ms; } }
+/* Keep the remaining tabs visible above the open folder's lower edge. */
+.storybook-files--active .storybook-folder:not(.is-selected) { z-index: calc(20 + var(--folder-index)); top: calc(96% + var(--folder-index) * .6%); }
+@media (max-width: 639px) { .storybook-files--active .storybook-folder:not(.is-selected) { top: calc(96% + var(--folder-index) * .6%); } }
