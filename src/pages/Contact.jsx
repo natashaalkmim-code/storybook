@@ -1,4 +1,5 @@
 import { CONTACT } from '../data/content';
+import BookShelf from '../components/BookShelf';
 
 export default function Contact() {
   return (
@@ -15,6 +16,7 @@ export default function Contact() {
           <button type="submit">Subscribe</button>
         </form>
       </div>
+      <BookShelf />
     </div>
   );
 }
